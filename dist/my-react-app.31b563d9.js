@@ -24950,15 +24950,59 @@ parcelHelpers.defineInteropFlag(exports);
 var _jsxDevRuntime = require("react/jsx-dev-runtime");
 var _react = require("react");
 var _reactDefault = parcelHelpers.interopDefault(_react);
+var _toDoList = require("./ToDoList");
+var _toDoListDefault = parcelHelpers.interopDefault(_toDoList);
+var _appCss = require("./App.css");
+var _s = $RefreshSig$();
 function App() {
-    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h1", {
-        children: "Hello, Nadia!"
-    }, void 0, false, {
+    _s();
+    const [feature, setFeature] = (0, _react.useState)(null); // no feature selected at start
+    const switcher = (name)=>{
+        setFeature((prev)=>prev === name ? null : name); // switch between open/closed
+    };
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+        children: [
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("nav", {
+                children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                    onClick: ()=>switcher("todo"),
+                    children: "\uD83D\uDCDD To-Do List"
+                }, void 0, false, {
+                    fileName: "src/App.js",
+                    lineNumber: 16,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "src/App.js",
+                lineNumber: 15,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                className: "container",
+                children: feature === "todo" && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                    className: "todo-card",
+                    children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _toDoListDefault.default), {}, void 0, false, {
+                        fileName: "src/App.js",
+                        lineNumber: 24,
+                        columnNumber: 13
+                    }, this)
+                }, void 0, false, {
+                    fileName: "src/App.js",
+                    lineNumber: 23,
+                    columnNumber: 11
+                }, this)
+            }, void 0, false, {
+                fileName: "src/App.js",
+                lineNumber: 21,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
         fileName: "src/App.js",
-        lineNumber: 4,
-        columnNumber: 10
+        lineNumber: 13,
+        columnNumber: 5
     }, this);
 }
+_s(App, "ACvkQfG4d5u3Y0FLv22jtw6n/rQ=");
 _c = App;
 exports.default = App;
 var _c;
@@ -24969,7 +25013,7 @@ $RefreshReg$(_c, "App");
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"jnFvT":[function(require,module,exports,__globalThis) {
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","./ToDoList":"20wN2","./App.css":"6n0o6"}],"jnFvT":[function(require,module,exports,__globalThis) {
 exports.interopDefault = function(a) {
     return a && a.__esModule ? a : {
         default: a
@@ -27277,6 +27321,126 @@ function $da9882e673ac146b$var$ErrorOverlay() {
     return null;
 }
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["5j6Kf","a0t4e"], "a0t4e", "parcelRequire46a3", {}, null, null, "http://localhost:1234")
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"20wN2":[function(require,module,exports,__globalThis) {
+var $parcel$ReactRefreshHelpers$c47c = require("@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js");
+$parcel$ReactRefreshHelpers$c47c.init();
+var prevRefreshReg = globalThis.$RefreshReg$;
+var prevRefreshSig = globalThis.$RefreshSig$;
+$parcel$ReactRefreshHelpers$c47c.prelude(module);
+
+try {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _jsxDevRuntime = require("react/jsx-dev-runtime");
+var _react = require("react");
+var _reactDefault = parcelHelpers.interopDefault(_react);
+var _todoListCss = require("./TodoList.css");
+var _s = $RefreshSig$();
+function TodoList() {
+    _s();
+    //Load saved tasks from localStorage on start
+    const [tasks, setTasks] = (0, _react.useState)(()=>{
+        const saved = localStorage.getItem("tasks");
+        return saved ? JSON.parse(saved) : [];
+    });
+    const [input, setInput] = (0, _react.useState)("");
+    //Save tasks to localStorage whenever they change
+    (0, _react.useEffect)(()=>{
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+    }, [
+        tasks
+    ]);
+    const addTask = ()=>{
+        if (input.trim() === "") return;
+        setTasks([
+            ...tasks,
+            input.trim()
+        ]);
+        setInput("");
+    };
+    const deleteTask = (index)=>{
+        setTasks(tasks.filter((_, i)=>i !== index));
+    };
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "todo-container",
+        children: [
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
+                children: "To Do List"
+            }, void 0, false, {
+                fileName: "src/ToDoList.js",
+                lineNumber: 30,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                className: "todo-input",
+                children: [
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("input", {
+                        type: "text",
+                        placeholder: "Add a new task...",
+                        value: input,
+                        onChange: (e)=>setInput(e.target.value)
+                    }, void 0, false, {
+                        fileName: "src/ToDoList.js",
+                        lineNumber: 33,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                        onClick: addTask,
+                        children: "Add"
+                    }, void 0, false, {
+                        fileName: "src/ToDoList.js",
+                        lineNumber: 39,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "src/ToDoList.js",
+                lineNumber: 32,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
+                className: "todo-list",
+                children: tasks.map((task, index)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                        className: "todo-item",
+                        children: [
+                            task,
+                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                                onClick: ()=>deleteTask(index),
+                                children: "Delete"
+                            }, void 0, false, {
+                                fileName: "src/ToDoList.js",
+                                lineNumber: 46,
+                                columnNumber: 13
+                            }, this)
+                        ]
+                    }, index, true, {
+                        fileName: "src/ToDoList.js",
+                        lineNumber: 44,
+                        columnNumber: 11
+                    }, this))
+            }, void 0, false, {
+                fileName: "src/ToDoList.js",
+                lineNumber: 42,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "src/ToDoList.js",
+        lineNumber: 29,
+        columnNumber: 5
+    }, this);
+}
+_s(TodoList, "tWxcPvSWrkvRaZ+rDn8+DTZ4HZg=");
+_c = TodoList;
+exports.default = TodoList;
+var _c;
+$RefreshReg$(_c, "TodoList");
+
+  $parcel$ReactRefreshHelpers$c47c.postlude(module);
+} finally {
+  globalThis.$RefreshReg$ = prevRefreshReg;
+  globalThis.$RefreshSig$ = prevRefreshSig;
+}
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","./TodoList.css":"7FhXa"}],"7FhXa":[function() {},{}],"6n0o6":[function() {},{}]},["5j6Kf","a0t4e"], "a0t4e", "parcelRequire46a3", {}, null, null, "http://localhost:1234")
 
 //# sourceMappingURL=my-react-app.31b563d9.js.map
